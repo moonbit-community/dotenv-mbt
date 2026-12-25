@@ -133,11 +133,12 @@ fn LineParser::skip_whitespace(self : LineParser) -> Unit {
 }
 
 ///|
+#derive(Eq)
 priv enum SubstitutionMode {
   None
   Block
   EscapedBlock
-} derive(Eq)
+}
 
 ///|
 fn parse_value(
