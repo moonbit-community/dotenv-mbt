@@ -51,7 +51,7 @@ fn Cursor::next(self : Cursor) -> UInt16? {
   if self.pos >= self.data.length().to_uint64() {
     None
   } else {
-    let char = self.data.code_unit_at(self.pos.to_int())
+    let char = self.data[self.pos.to_int()]
     self.pos += 1
     Some(char)
   }
@@ -62,7 +62,7 @@ fn Cursor::peek(self : Cursor) -> UInt16? {
   if self.pos >= self.data.length().to_uint64() {
     None
   } else {
-    Some(self.data.code_unit_at(self.pos.to_int()))
+    Some(self.data[self.pos.to_int()])
   }
 }
 

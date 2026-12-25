@@ -72,6 +72,7 @@ fn DotenvIter::remove_bom(self : DotenvIter) -> Unit {
 }
 
 ///|
+#derive(Eq)
 priv enum ParseState {
   Complete
   Escape
@@ -81,7 +82,7 @@ priv enum ParseState {
   WeakOpenEscape
   Comment
   WhiteSpace
-} derive(Eq)
+}
 
 ///|
 fn ParseState::eval_end(
